@@ -59,7 +59,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
           <Link href={cta.href} className={cn(buttonVariants(), "hidden bg-blue-600 text-white hover:bg-blue-500 sm:inline-flex")}>
             {cta.label}
           </Link>
