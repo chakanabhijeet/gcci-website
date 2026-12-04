@@ -140,3 +140,25 @@
   .fade-up { animation: none; }
   .reveal { transition: none; }
 }
+
+/* ---------- Chatbot robot ---------- */
+@keyframes bot-wave {
+  0%, 30%, 100% { transform: rotate(0deg); }
+  5%  { transform: rotate(24deg); }
+  10% { transform: rotate(-10deg); }
+  15% { transform: rotate(24deg); }
+  20% { transform: rotate(-10deg); }
+  25% { transform: rotate(18deg); }
+}
+@keyframes bot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes bot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes bot-antenna { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.bot-arm-wave { transform-origin: 84px 82px; animation: bot-wave 5s ease-in-out infinite; }
+.bot-float { animation: bot-float 3s ease-in-out infinite; }
+.bot-eye { transform-box: fill-box; transform-origin: center; animation: bot-blink 4s infinite; }
+.bot-antenna { animation: bot-antenna 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bot-arm-wave, .bot-float, .bot-eye, .bot-antenna { animation: none; }
+}
