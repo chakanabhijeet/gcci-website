@@ -5,6 +5,9 @@ export const images = {
   hero: "/images/general/img_16.jpg",
   about: "/images/general/img_13.jpg",
   cta: "/images/general/img_22.jpg",
+  about1: "/images/general/img_12.jpg",
+  about2: "/images/general/img_23.jpg",
+  // about3: "/images/general/img_17.jpg",
 };
 
 export const stats = [
