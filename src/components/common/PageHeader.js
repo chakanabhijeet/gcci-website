@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-export default function PageHeader({ title, crumbs = [], description }) {
+export default function PageHeader({ title, crumbs = [], description, eyebrow }) {
   return (
     <section className="relative isolate overflow-hidden bg-slate-950 text-white">
       <div aria-hidden className="hero-bg absolute inset-0 -z-10" />
@@ -16,7 +16,12 @@ export default function PageHeader({ title, crumbs = [], description }) {
             </span>
           ))}
         </nav>
-        <h1 className="fade-up mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl" style={{ "--d": "0.1s" }}>
+        {eyebrow && (
+          <p className="fade-up mt-6 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-300" style={{ "--d": "0.05s" }}>
+            {eyebrow}
+          </p>
+        )}
+        <h1 className={`fade-up max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl ${eyebrow ? "mt-4" : "mt-4"}`} style={{ "--d": "0.1s" }}>
           {title}
         </h1>
         {description && (

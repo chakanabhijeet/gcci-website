@@ -1,0 +1,73 @@
+/* Banner */
+.zoom { animation: zoom 18s ease-in-out infinite alternate; }
+@keyframes zoom { to { transform: scale(1.08); } }
+
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+.sweep {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: sweep 7s ease-in-out 1s infinite;
+}
+@keyframes sweep { 40%, 100% { transform: translateX(100%); } }
+
+.spark {
+  position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
+  background: #fbbf24; box-shadow: 0 0 12px 3px rgb(251 191 36 / 0.7); opacity: 0;
+  animation: float 9s linear infinite;
+}
+@keyframes float {
+  15% { opacity: 0.9; }
+  100% { transform: translate(40px, -420px); opacity: 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Gallery */
+.glow {
+  position: absolute; width: 24rem; height: 24rem; border-radius: 50%;
+  filter: blur(90px); opacity: 0.2; pointer-events: none;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.2); } }
+
+.pulse { animation: pulse 2s ease-out infinite; }
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgb(59 130 246 / 0.55); }
+  to { box-shadow: 0 0 0 14px rgb(59 130 246 / 0); }
+}
+
+.fromRight { animation: fromRight 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fromRight { from { opacity: 0; transform: translateX(60px) scale(0.95); } }
+
+/* Moving gold and blue border */
+.frame { position: relative; overflow: hidden; border-radius: 1.75rem; padding: 3px; }
+.frame::before {
+  content: ""; position: absolute; inset: -60%;
+  background: conic-gradient(#1e3a8a, #60a5fa, #fbbf24, #fde68a, #1e3a8a);
+  animation: spin 7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 3D tilt that follows the mouse */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+}
+.glare {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.55), transparent 45%);
+}
+.tilt:hover .glare { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom, .rise, .sweep, .spark, .shimmer, .glow, .pulse, .fromRight, .frame::before { animation: none; }
+  .tilt { transform: none; transition: none; }
+}
