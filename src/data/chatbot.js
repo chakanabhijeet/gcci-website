@@ -3,6 +3,7 @@ import { services } from "@/data/services";
 import { values } from "@/data/values";
 import { experts, news, contact } from "@/data/home";
 import { partners } from "@/data/partners";
+import { directors } from "@/data/directors";
 
 const list = (arr) => arr.map((x) => `- ${x}`).join("\n");
 
@@ -44,6 +45,9 @@ ${values.map((v) => `- ${v.title}: ${v.text}`).join("\n")}
 
 WHY CHOOSE US
 ${list(whyUs)}
+
+DIRECTORS
+${directors.map((d) => `- ${d.name}, ${d.role}: ${d.bio}`).join("\n")}
 
 KEY FACTS
 - Founded in 2017, rebranded as GCCI International LLP in 2023.
